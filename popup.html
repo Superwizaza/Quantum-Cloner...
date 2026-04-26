@@ -1,0 +1,60 @@
+<!-- Popup UI
+	 Displays toggle switch, noise intensity selector, privacy score, and packet counter
+	 Main interface for user control of the extension -->
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Digital DNA Clone</title>
+		<link rel="stylesheet" href="popup.css" />
+	</head>
+	<body>
+		<main class="popup-shell">
+			<section class="hero-card">
+				<div class="eyebrow">Digital DNA Clone</div>
+				<h1>Control the clone</h1>
+				<p>Enable synthetic browsing activity and keep the extension running in the background.</p>
+
+				<label class="toggle-row" for="clone-toggle">
+					<span class="toggle-copy">
+						<span class="toggle-title">Enable Digital Clone</span>
+						<span class="toggle-subtitle">Runs every 5 seconds in the background.</span>
+					</span>
+					<span class="switch">
+						<input id="clone-toggle" type="checkbox" />
+						<span class="switch-track">
+							<span class="switch-thumb"></span>
+						</span>
+					</span>
+				</label>
+
+				<div class="intensity-control">
+					<span class="intensity-label">Noise Intensity</span>
+					<div class="intensity-buttons">
+						<button id="intensity-light" class="intensity-btn" data-intensity="1">Light</button>
+						<button id="intensity-medium" class="intensity-btn active" data-intensity="5">Medium</button>
+						<button id="intensity-heavy" class="intensity-btn" data-intensity="10">Heavy</button>
+					</div>
+				</div>
+			</section>
+
+			<section class="stats-grid" aria-label="Status metrics">
+				<article class="stat-card stat-score">
+					<span class="stat-label">Privacy Score</span>
+					<span id="privacy-score" class="stat-value">--</span>
+					<span class="stat-note">Higher means more blended browsing behavior.</span>
+				</article>
+
+				<article class="stat-card stat-packets">
+					<span class="stat-label">Fake Data Packets Sent</span>
+					<span id="packet-count" class="stat-value">0</span>
+					<span class="stat-note">Updated whenever a fake window is opened.</span>
+				</article>
+			</section>
+		</main>
+
+		<script src="popup.js"></script>
+	</body>
+</html>
